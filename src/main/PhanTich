@@ -1,0 +1,4 @@
+Phần 1 – Phân tích logic
+Lý do nhận chuỗi Movie@3a1b2c3d: Phương thức getMovies() đang gọi hàm movies.toString().
+Cơ chế mặc định: Lớp Movie không ghi đè phương thức toString(). Hệ thống sẽ dùng hàm toString() mặc định của lớp Object. Hàm này trả về chuỗi có định dạng TênLớp@MãBăm.
+Nguyên nhân gốc rễ: Lỗi nằm ở dòng return movies.toString(); và kiểu trả về String. Khi ép thành chuỗi bằng toString(), Spring Boot không thể kích hoạt bộ chuyển đổi Jackson để chuyển danh sách thành JSON.
